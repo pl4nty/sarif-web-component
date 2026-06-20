@@ -78,6 +78,19 @@
 		gap: 4px;
 	}
 
+	.swcJsonKey,
+	.swcJsonColon,
+	.swcJsonSummary,
+	.swcJsonChevron {
+		flex: 0 0 auto;
+		white-space: nowrap;
+	}
+
+	.swcJsonValue {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
 	.swcJsonExpandable {
 		cursor: pointer;
 		user-select: none;

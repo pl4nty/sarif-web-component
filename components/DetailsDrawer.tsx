@@ -138,6 +138,13 @@ export const DetailsDrawer = observer(({ result, onDismiss }: { result?: Result,
 				})}
 			</Section>}
 
+			{artifacts.map(({ index, artifact }) => {
+				const compare = tryOr(() => (artifact.properties as any).Compare)
+				return compare && <Section key={`compare-${index}`} title={artifacts.length > 1 ? `Compare (Artifact #${index})` : 'Compare'}>
+					<JsonNode name="Compare" value={compare} depth={0} defaultOpen />
+				</Section>
+			})}
+
 			{artifacts.map(({ index, artifact }) =>
 				<Section key={index} title={`Artifact #${index}`}>
 					<JsonNode name="artifact" value={artifact} depth={0} defaultOpen />
