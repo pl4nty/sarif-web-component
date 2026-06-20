@@ -1,0 +1,110 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License.
+
+.swcDrawer {
+	padding: 0 4px 24px;
+	font-size: 13px;
+	overflow-wrap: anywhere;
+
+	.swcDrawerSection {
+		margin-top: 20px;
+
+		&:first-child { margin-top: 8px; }
+	}
+
+	.swcDrawerSectionTitle {
+		font-weight: 600;
+		font-size: 12px;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		color: var(--text-secondary-color, #666);
+		margin-bottom: 8px;
+		padding-bottom: 4px;
+		border-bottom: 1px solid var(--palette-black-alpha-6, rgba(0,0,0,0.06));
+	}
+
+	.swcDrawerFields {
+		display: grid;
+		grid-template-columns: max-content 1fr;
+		column-gap: 16px;
+		row-gap: 6px;
+	}
+
+	.swcDrawerField {
+		display: contents;
+	}
+
+	.swcDrawerFieldLabel {
+		color: var(--text-secondary-color, #666);
+	}
+
+	.swcDrawerFieldValue {
+		word-break: break-word;
+	}
+
+	.swcDrawerMessage {
+		margin-top: 12px;
+		white-space: pre-line;
+		padding: 8px 10px;
+		border-radius: 2px;
+		background-color: var(--palette-black-alpha-6, rgba(0,0,0,0.04));
+	}
+
+	.swcDrawerLocation {
+		margin-bottom: 4px;
+		word-break: break-all;
+	}
+
+	.swcDrawerMuted {
+		color: var(--text-secondary-color, #999);
+	}
+
+	// JSON tree
+	.swcJsonNode {
+		font-family: Menlo, Consolas, "Courier New", monospace;
+		font-size: 12px;
+		line-height: 1.7;
+	}
+
+	.swcJsonChildren {
+		padding-left: 14px;
+		border-left: 1px solid var(--palette-black-alpha-6, rgba(0,0,0,0.06));
+		margin-left: 4px;
+	}
+
+	.swcJsonKeyRow {
+		display: flex;
+		align-items: baseline;
+		gap: 4px;
+	}
+
+	.swcJsonExpandable {
+		cursor: pointer;
+		user-select: none;
+
+		&:hover { background-color: var(--palette-black-alpha-6, rgba(0,0,0,0.04)); }
+	}
+
+	.swcJsonChevron {
+		width: 10px;
+		flex: 0 0 auto;
+		color: var(--text-secondary-color, #999);
+	}
+
+	.swcJsonKey {
+		color: #8250df; // purple-ish key
+	}
+
+	.swcJsonSummary,
+	.swcJsonColon {
+		color: var(--text-secondary-color, #999);
+	}
+
+	.swcJsonValue {
+		word-break: break-word;
+	}
+
+	.swcJsonValue--string { color: #0a7d33; }
+	.swcJsonValue--number { color: #0550ae; }
+	.swcJsonValue--boolean { color: #cf222e; }
+}
