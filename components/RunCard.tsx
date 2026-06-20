@@ -7,6 +7,8 @@ import {Component} from 'react'
 import {autorun, runInAction, observable, computed, untracked} from 'mobx'
 import {observer} from 'mobx-react'
 
+import {Result} from 'sarif'
+
 import {Hi} from './Hi'
 import {renderCell} from './RunCard.renderCell'
 import {More, ResultOrRuleOrMore} from './Viewer.Types'
@@ -24,7 +26,7 @@ import {Tree, ITreeColumn} from 'azure-devops-ui/TreeEx'
 import {TreeItemProvider, ITreeItemEx} from 'azure-devops-ui/Utilities/TreeItemProvider'
 import {Tooltip} from 'azure-devops-ui/TooltipEx'
 
-@observer export class RunCard extends Component<{ runStore: RunStore, index: number, runCount: number }> {
+@observer export class RunCard extends Component<{ runStore: RunStore, index: number, runCount: number, onSelectResult?: (result: Result) => void }> {
 	@observable private show = true
 	private groupByMenuItems = [] as IHeaderCommandBarItem[]
 	private itemProvider = new TreeItemProvider<ResultOrRuleOrMore>([])
@@ -194,10 +196,13 @@ import {Tooltip} from 'azure-devops-ui/TooltipEx'
 							onActivate={(event, treeRow) => {
 								const treeItem = treeRow.data.underlyingItem
 								const more = treeItem.data as More
+								const result = treeItem.data as Result
 								if (more.onClick) {
 									more.onClick() // Handle "Show All"
+								} else if (result.message !== undefined) {
+									this.props.onSelectResult?.(result) // Result rows open the details drawer.
 								} else {
-									itemProvider.toggle(treeItem)
+									itemProvider.toggle(treeItem) // Rule/Age group rows expand/collapse.
 								}
 							}}
 							behaviors={[this.sortingBehavior]}

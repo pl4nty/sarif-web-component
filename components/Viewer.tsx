@@ -7,13 +7,14 @@ import { Component } from 'react'
 import { computed, observable, autorun, IObservableValue } from 'mobx'
 import { observer } from 'mobx-react'
 import { computedFn } from 'mobx-utils'
-import { Log, Run } from 'sarif'
+import { Log, Result, Run } from 'sarif'
 
 import './extension'
 
 // Contexts must come before renderCell or anything the uses this.
 export const FilterKeywordContext = React.createContext('')
 
+import { DetailsDrawer } from './DetailsDrawer'
 import { FilterBar, MobxFilter, recommendedDefaultState } from './FilterBar'
 import { RunCard } from './RunCard'
 import { RunStore } from './RunStore'
@@ -73,6 +74,7 @@ interface ViewerProps {
 	private collapseComments = new ObservableValue(false)
 	private filter: MobxFilter
 	private groupByAge: IObservableValue<boolean>
+	@observable.ref private selectedResult: Result = null
 
 	constructor(props) {
 		super(props)
@@ -167,7 +169,8 @@ interface ViewerProps {
 			return runStoresSorted
 				.filter(run => !filterKeywords || run.filteredCount)
 				.map((run, index) => <div key={run.logIndex} className="page-content-left page-content-right page-content-top">
-					<RunCard runStore={run} index={index} runCount={runStoresSorted.length} />
+					<RunCard runStore={run} index={index} runCount={runStoresSorted.length}
+						onSelectResult={result => this.selectedResult = result} />
 				</div>)
 		})() as JSX.Element
 
@@ -182,6 +185,7 @@ interface ViewerProps {
 						Pre-SARIF-2.1 logs have been omitted. Use the Artifacts explorer to access all files.
 					</MessageCard>}
 					{nearElement}
+					<DetailsDrawer result={this.selectedResult} onDismiss={() => this.selectedResult = null} />
 				</Page>
 			</SurfaceContext.Provider>
 		</FilterKeywordContext.Provider>
